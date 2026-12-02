@@ -5,7 +5,7 @@
 
 CTF web narratif, jouable entièrement dans le navigateur. 14 flags, 6 phases, un chrono de 45 minutes et une jauge d'alerte qui monte à chaque erreur.
 
-**▶ Jouer :** `https://vbenji23.github.io/casse-valmont-CTF-/`
+site est en ligne sur https://vbenji23.github.io/casse-valmont-CTF-/
 
 ## Le principe
 
