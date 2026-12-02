@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue des œuvres · Musée Valmont</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .search { display: flex; gap: 8px; margin: 18px 0; }
+  .search input { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ligne); background: var(--nuit); color: var(--texte); font-family: var(--mono); }
+  .sqlerr { color: var(--rouge); }
+  tr.reserve td { background: #e0525a14; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../musee/index.html">← Site du musée</a>
+  <h1>Catalogue des œuvres exposées</h1>
+  <p style="color:var(--gris)">Recherchez une œuvre par son titre. Seules les œuvres exposées au public sont affichées.</p>
+  <form class="search" id="f">
+    <input id="q" placeholder="Ex. : Dame" autocomplete="off" spellcheck="false">
+    <button type="submit">Rechercher</button>
+  </form>
+  <p style="font-size:.8rem;color:var(--gris)">Mode débogage activé · requête exécutée :</p>
+  <pre class="query" id="sql"></pre>
+  <div id="res"></div>
+</div>
+<script src="../js/common.js"></script>
+<script src="catalogue.js"></script>
+</body>
+</html>

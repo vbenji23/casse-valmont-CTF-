@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Débrief du RSSI · Le Casse du Musée Valmont</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fix { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .fix { grid-template-columns: 1fr; } }
+  .fix div { background: var(--nuit-2); border: 1px solid var(--ligne); border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+  .fix b { display: block; margin-bottom: 4px; }
+  .bad b { color: var(--rouge); } .good b { color: var(--vert); }
+  h3 { margin: 28px 0 10px; color: var(--or-pale); }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="index.html">← Retour au QG</a>
+  <h1>Le débrief du RSSI</h1>
+  <div id="gate"></div>
+  <div id="content" style="display:none">
+    <p>Lundi matin, le responsable de la sécurité du Musée Valmont reconstitue la nuit. Voici chaque faille exploitée et ce qu'il aurait fallu faire.</p>
+
+    <h3>1. Commentaire HTML oublié</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Un commentaire de développement en production révélait l'intranet et un code interne.</div>
+    <div class="good"><b>Correctif</b>Supprimer les commentaires au build (minification), relecture de code avant mise en prod.</div></div>
+
+    <h3>2. robots.txt comme cachette</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>robots.txt listait les pages sensibles. Ce fichier est public : c'est une carte au trésor.</div>
+    <div class="good"><b>Correctif</b>Protéger les pages par une vraie authentification. robots.txt n'est pas un contrôle d'accès.</div></div>
+
+    <h3>3. Encodage ≠ chiffrement</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Une donnée « cachée » en base64 se décode en une seconde.</div>
+    <div class="good"><b>Correctif</b>Ne jamais exposer une donnée sensible côté client, même encodée.</div></div>
+
+    <h3>4. Identifiants en dur dans le JavaScript</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Un compte de test et son mot de passe dans app.js, lisible par tout le monde.</div>
+    <div class="good"><b>Correctif</b>Authentification côté serveur, suppression des comptes de test, scan de secrets (gitleaks, trufflehog) dans la CI.</div></div>
+
+    <h3>5. JWT avec alg « none »</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Le serveur acceptait un jeton non signé : n'importe qui pouvait s'attribuer le rôle conservateur.</div>
+    <div class="good"><b>Correctif</b>Imposer une liste blanche d'algorithmes (ex. HS256 ou RS256 uniquement) et toujours vérifier la signature côté serveur.</div></div>
+
+    <h3>6. IDOR sur le planning</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Changer « semaine=48 » en « 49 » suffisait : le serveur ne vérifiait pas les droits sur la ressource demandée.</div>
+    <div class="good"><b>Correctif</b>Contrôle d'autorisation sur chaque objet (l'utilisateur a-t-il le droit de voir CETTE semaine ?).</div></div>
+
+    <h3>7. Injection SQL</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>La saisie était collée dans la requête : <code>' OR '1'='1</code> affichait toute la table.</div>
+    <div class="good"><b>Correctif</b>Requêtes préparées (paramétrées), compte SQL au moindre privilège, pas de mode débogage en prod.</div></div>
+
+    <h3>8. Chiffre de Vigenère</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Un chiffre du XVIe siècle, avec une clé trouvable sur le site public.</div>
+    <div class="good"><b>Correctif</b>Chiffrement moderne (AES-GCM) et clés stockées dans un coffre (KMS, Vault), jamais devinables.</div></div>
+
+    <h3>9 et 10. Fuites dans les fichiers publiés</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Métadonnées PNG et données cachées dans les pixels de l'image publiée.</div>
+    <div class="good"><b>Correctif</b>Nettoyer les métadonnées avant publication (exiftool -all=) et ré-encoder les images publiques.</div></div>
+
+    <h3>11 et 12. Journaux non surveillés</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>Les rivaux ont tenté plusieurs connexions, utilisé un outil maison et sondé le catalogue : personne n'a regardé les journaux.</div>
+    <div class="good"><b>Correctif</b>Centraliser les journaux (SIEM), alerter sur les échecs de connexion répétés et les User-Agents inhabituels.</div></div>
+
+    <h3>13. XOR à un octet</h3>
+    <div class="fix"><div class="bad"><b>Faille</b>256 clés possibles : cassable par force brute en une fraction de seconde.</div>
+    <div class="good"><b>Correctif</b>Utiliser des protocoles éprouvés (TLS, Signal) plutôt qu'un chiffrement fait maison.</div></div>
+
+    <p style="margin-top:30px;color:var(--gris)">Conclusion du RSSI : aucune de ces failles n'était sophistiquée. C'est leur accumulation qui a rendu le casse possible. La défense en profondeur aurait suffi à l'arrêter à n'importe quelle étape.</p>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script>
+  const s = V.load();
+  if (Object.keys(s.solved || {}).length >= 14) {
+    document.getElementById("content").style.display = "block";
+  } else {
+    document.getElementById("gate").innerHTML = `<div class="panel"><p class="locked-msg">Le RSSI n'a pas encore découvert le casse… Termine les 14 flags pour lire son débrief.</p></div>`;
+  }
+</script>
+</body>
+</html>

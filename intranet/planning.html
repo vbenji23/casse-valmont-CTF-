@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning des rondes · Intranet Valmont</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="page">
+  <a class="back" href="espace.html">← Mon espace</a>
+  <h1>Planning des rondes</h1>
+  <div id="out"></div>
+</div>
+<script src="../js/common.js"></script>
+<script src="app.js"></script>
+<script>
+  // Le contrôle d'accès vérifie seulement qu'on est connecté…
+  // …mais pas que la semaine demandée est bien la semaine autorisée.
+  const p = verifyToken();
+  const out = document.getElementById("out");
+  const semaine = V.qs("semaine");
+  const row = (h, a, b) => `<tr><td>${h}</td><td>${a}</td><td>${b}</td></tr>`;
+
+  if (!p) {
+    location.href = "index.html";
+  } else if (semaine === "48") {
+    out.innerHTML = `<div class="panel"><h2>Semaine 48 (en cours)</h2>
+      <table><tr><th>Heure</th><th>Gardien A</th><th>Gardien B</th></tr>
+      ${row("22:00", "Hall, Bureaux", "Grande galerie")}
+      ${row("00:00", "Salle 7, Réserve", "PC sécurité")}
+      ${row("02:00", "Archives", "Salle 7")}
+      ${row("04:00", "Hall", "Réserve")}
+      </table>
+      <p class="locked-msg">Les plannings des semaines suivantes ne sont pas visibles par les stagiaires.</p></div>`;
+  } else if (semaine === "49") {
+    out.innerHTML = `<div class="panel" style="border-color:var(--rouge)"><h2>Semaine 49 · nuit du samedi · CONFIDENTIEL</h2>
+      <table><tr><th>Heure</th><th>Gardien A</th><th>Gardien B</th></tr>
+      ${row("22:00", "Hall, Bureaux", "Grande galerie")}
+      ${row("00:00", "Salle 7", "PC sécurité")}
+      ${row("01:50", "Réserve", "PC sécurité")}
+      ${row("02:14", "<b>Pause (relève)</b>", "<b>Pause (relève)</b>")}
+      ${row("02:18", "Salle 7, Réserve", "Grande galerie")}
+      ${row("04:00", "Hall", "Archives")}
+      </table>
+      <p>Note du chef de poste : pendant la relève de 02 h 14 à 02 h 18, aucune ronde n'est assurée. Code de diffusion : <code>${V.esc(V.reveal("fTQxaDIwX2VydGVuM2Z7VE5PTUxBVg=="))}</code></p></div>`;
+  } else {
+    out.innerHTML = `<div class="panel"><p class="locked-msg">Aucun planning publié pour la semaine « ${V.esc(semaine || "?")} ».</p></div>`;
+  }
+</script>
+</body>
+</html>

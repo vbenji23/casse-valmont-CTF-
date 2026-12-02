@@ -1,0 +1,18 @@
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f6f1e7; color: #2a2420; }
+header { background: #1d1a24; color: #f0d9a0; padding: 22px 40px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+header .logo { font-size: 1.6rem; letter-spacing: .08em; }
+header .logo small { display: block; font-size: .7rem; letter-spacing: .3em; color: #b9a88a; font-family: system-ui, sans-serif; }
+nav { margin-left: auto; display: flex; gap: 22px; font-family: system-ui, sans-serif; font-size: .9rem; }
+nav a { color: #e8dcc0; text-decoration: none; }
+nav a:hover { color: #fff; }
+.hero { background: linear-gradient(135deg, #3a2a3f, #1d1a24); color: #f6f1e7; padding: 80px 40px; text-align: center; }
+.hero h1 { font-size: 2.8rem; font-weight: normal; margin: 0 0 12px; }
+.hero p { font-family: system-ui, sans-serif; color: #d8cdb7; max-width: 620px; margin: 0 auto; }
+main { max-width: 900px; margin: 0 auto; padding: 50px 30px; }
+h2 { font-weight: normal; font-size: 1.8rem; border-bottom: 1px solid #d6c9ad; padding-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.card { background: #fff; border: 1px solid #e2d8c3; padding: 20px; border-radius: 4px; }
+.card h3 { margin-top: 0; font-weight: normal; }
+p { line-height: 1.7; }
+footer { background: #1d1a24; color: #9c927f; padding: 26px 40px; font-family: system-ui, sans-serif; font-size: .85rem; text-align: center; }
+.note { font-family: system-ui, sans-serif; font-size: .85rem; color: #7a6f5c; }

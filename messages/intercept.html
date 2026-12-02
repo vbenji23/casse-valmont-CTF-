@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message intercepté · Fréquence des rivaux</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../index.html">← Retour au QG</a>
+  <h1>Message intercepté</h1>
+  <p><b style="color:var(--or-pale)">Brutus</b> · « Capté sur leur canal à 01 h 52. C'est de l'hexadécimal, chiffré avec un XOR sur un seul octet d'après la longueur. Je te laisse jouer. »</p>
+  <pre style="white-space:pre-wrap;word-break:break-all">747865757276626f17761763786264170d175b561773565a52175642177b4e44175352175b561744565b5b521700175244431753525d5617425952175458475e521b175859175b10561752545f5659505252175a5645535e19177b1058455e505e59565b52175358454317525917455244524541521b175456445e524517040019177859175b5617445845431744565a52535e17561707055f06031917645e505952170d175b521774584555525642191761767b7a7879634c4f0745684259684404425b6807544352434a</pre>
+  <div class="panel" style="margin-top:20px">
+    <h2>Notes de Brutus</h2>
+    <ul>
+      <li>Un XOR avec un seul octet : il n'existe que 256 clés possibles.</li>
+      <li>Dans CyberChef : <code>From Hex</code> puis <code>XOR Brute Force</code>, ou <code>XOR</code> avec la bonne clé.</li>
+      <li>Ces types-là signent tout avec le numéro de leur casier préféré… écrit en hexadécimal.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

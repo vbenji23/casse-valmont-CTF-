@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Casse du Musée Valmont — CTF</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Le Casse du Musée Valmont<small>QG mobile · camionnette, rue de la Monnaie</small></div>
+  <div class="hud">
+    <div class="hud-item">Chrono<strong id="chrono">45:00</strong></div>
+    <div class="hud-item">Flags<strong id="score">0 / 14</strong></div>
+    <div class="hud-item">Niveau d'alerte<strong id="alertTxt">0 %</strong>
+      <div class="alert-bar"><div class="alert-fill" id="alertFill"></div></div>
+    </div>
+    <button class="ghost" id="resetBtn" title="Effacer la progression">Recommencer</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section>
+    <div class="panel" id="plan">
+      <h2>Plan du musée</h2>
+      <svg viewBox="0 0 640 470" role="img" aria-label="Plan du musée Valmont">
+        <defs>
+          <pattern id="parquet" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M0 12 L12 0" stroke="#1e2335" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="10" y="10" width="620" height="400" rx="8" fill="url(#parquet)" stroke="#2c3350" stroke-width="2"/>
+        <g class="corridor">
+          <rect x="220" y="220" width="240" height="180" fill="#0f1220" stroke="#2c3350" stroke-dasharray="6 6"/>
+          <text x="340" y="315" text-anchor="middle" fill="#4a5170" font-size="13">Grande galerie</text>
+        </g>
+        <g class="room" data-phase="1"><rect x="20" y="300" width="180" height="100" rx="6"/><text x="110" y="355" text-anchor="middle">Hall d'accueil</text></g>
+        <g class="room" data-phase="2"><rect x="20" y="160" width="180" height="120" rx="6"/><text x="110" y="225" text-anchor="middle">Bureaux du personnel</text></g>
+        <g class="room" data-phase="3"><rect x="20" y="20" width="180" height="120" rx="6"/><text x="110" y="85" text-anchor="middle">Archives &amp; catalogue</text></g>
+        <g class="room" data-phase="4"><rect x="220" y="20" width="240" height="180" rx="6"/><text x="340" y="105" text-anchor="middle">Salle 7 · La Dame au Lys</text></g>
+        <g class="room" data-phase="5"><rect x="480" y="20" width="140" height="180" rx="6"/><text x="550" y="115" text-anchor="middle">PC sécurité</text></g>
+        <g class="room" data-phase="6"><rect x="480" y="220" width="140" height="180" rx="6"/><text x="550" y="315" text-anchor="middle">Réserve</text></g>
+
+        <circle class="guard" r="6">
+          <animateMotion dur="18s" repeatCount="indefinite" path="M230 230 L450 230 L450 390 L230 390 Z"/>
+        </circle>
+        <circle class="guard" r="6">
+          <animateMotion dur="26s" repeatCount="indefinite" begin="-9s" path="M450 390 L230 390 L230 230 L450 230 Z"/>
+        </circle>
+
+        <g transform="translate(40 425)">
+          <rect width="70" height="30" rx="5" fill="#1e2335" stroke="#d4a94f"/>
+          <rect x="52" y="6" width="14" height="12" rx="2" fill="#d4a94f55"/>
+          <circle cx="16" cy="32" r="6" fill="#0d0f17" stroke="#8d93a8"/><circle cx="54" cy="32" r="6" fill="#0d0f17" stroke="#8d93a8"/>
+          <text x="84" y="20" fill="#8d93a8" font-size="12">Toi, dans la camionnette</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel" id="phasePanel" style="margin-top:24px"></div>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2>Canal de l'équipe</h2>
+      <div id="chat"></div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h2>Avancement</h2>
+      <ul class="progress-list" id="progress"></ul>
+    </div>
+  </aside>
+</main>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <h1>Samedi, 01 h 30.</h1>
+    <p>Le Musée Valmont, à Lille, expose <em>La Dame au Lys</em>, estimée à 80 millions d'euros. Le Comte a monté l'équipe : Mila passera par la verrière, Brutus tient le volant. Toi, tu restes dans la camionnette avec ton ordinateur.</p>
+    <p>Ton rôle : <strong>ouvrir le chemin numérique</strong>. Site public, intranet du personnel, catalogue des œuvres, journaux du serveur… Chaque faille trouvée rapporte un flag au format <code>VALMONT{...}</code>.</p>
+    <p>Chaque mauvais flag fait monter le <strong>niveau d'alerte</strong>. À 100 %, l'équipe doit se replier. Tu as 45 minutes.</p>
+    <p style="color:var(--gris);font-size:.85rem">CTF d'entraînement 100 % fictif. Tout se passe dans ce site : aucune attaque contre un vrai système n'est nécessaire, ni autorisée.</p>
+    <button id="startBtn">Lancer l'opération</button>
+  </div>
+</div>
+
+<div class="overlay" id="ending">
+  <div class="card" style="text-align:center">
+    <div class="rank" id="rank">S</div>
+    <h1>Le casse parfait</h1>
+    <p id="endText"></p>
+    <p><a class="btn" href="debrief.html">Lire le débrief du RSSI →</a></p>
+  </div>
+</div>
+
+<div id="siren"><div>🚨 Alerte générale !<small>L'équipe se replie. Le niveau d'alerte redescend, mais c'est noté.</small></div></div>
+<div id="toast"></div>
+
+<script src="js/common.js"></script>
+<script src="js/hq.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace · Intranet Valmont</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="page">
+  <div class="phase-head"><h1>Intranet du personnel</h1><button class="ghost" onclick="logout()">Déconnexion</button></div>
+  <div id="out"></div>
+</div>
+<script src="../js/common.js"></script>
+<script src="app.js"></script>
+<script>
+  const p = verifyToken();
+  const out = document.getElementById("out");
+  if (!p) {
+    location.href = "index.html";
+  } else {
+    let html = `<div class="panel">
+      <h2>Bonjour ${V.esc(p.sub || "inconnu")}</h2>
+      <p>Rôle : <code>${V.esc(p.role || "?")}</code></p>
+      <p>Code de bienvenue du compte de test : <code>${V.esc(V.reveal("fXRzM3RfZWRfZXRwbTBje1ROT01MQVY="))}</code></p>
+      <p style="color:var(--gris);font-size:.85rem">Jeton de session (localStorage, clé <code>valmont_jwt</code>) :</p>
+      <pre style="white-space:pre-wrap;word-break:break-all">${V.esc(currentToken())}</pre>
+      <p><a class="btn" href="planning.html?semaine=48">Planning des rondes · semaine 48</a></p>
+    </div>`;
+
+    if (p.role === "conservateur") {
+      html += `<div class="panel" style="margin-top:20px;border-color:var(--vert)">
+        <h2>Espace conservateur</h2>
+        <p>Accès accordé. Code de vérification conservateur : <code>${V.esc(V.reveal("fXJ1ZXRhdnJlc24wY19lbjBuX2dsYXtUTk9NTEFW"))}</code></p>
+        <table>
+          <tr><th>Document</th><th>Note</th></tr>
+          <tr><td>Rapport de restauration · La Dame au Lys</td><td>Le tableau est revenu de l'atelier mardi. « Vernis étonnamment frais », note le régisseur.</td></tr>
+          <tr><td>Plannings des rondes</td><td>Publiés chaque semaine. Seule la semaine en cours est visible par les stagiaires.</td></tr>
+          <tr><td>Inventaire de la réserve</td><td>Consultable dans le catalogue (statut « reserve », non affiché au public).</td></tr>
+        </table>
+      </div>`;
+    } else {
+      html += `<div class="panel" style="margin-top:20px">
+        <h2>🔒 Espace conservateur</h2>
+        <p class="locked-msg">Accès réservé au rôle <code>conservateur</code>. Ton rôle actuel : <code>${V.esc(p.role)}</code>.</p>
+      </div>`;
+    }
+    out.innerHTML = html;
+  }
+</script>
+</body>
+</html>

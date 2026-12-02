@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intranet du personnel · Musée Valmont</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .login { max-width: 380px; margin: 12vh auto; }
+  .login input { width: 100%; padding: 10px 12px; margin: 6px 0 14px; border-radius: 8px; border: 1px solid var(--ligne); background: var(--nuit); color: var(--texte); }
+  .err { color: var(--rouge); min-height: 1.4em; }
+</style>
+</head>
+<body>
+<div class="login panel">
+  <h2>Intranet · Musée Valmont</h2>
+  <p style="color:var(--gris);font-size:.9rem">Accès réservé au personnel. Toute connexion est journalisée.</p>
+  <form id="f">
+    <label>Identifiant<input id="u" autocomplete="off"></label>
+    <label>Mot de passe<input id="p" type="password"></label>
+    <div class="err" id="err"></div>
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+<script src="app.js"></script>
+<script>
+  if (verifyToken()) location.href = "espace.html";
+  document.getElementById("f").addEventListener("submit", e => {
+    e.preventDefault();
+    if (login(document.getElementById("u").value.trim(), document.getElementById("p").value)) location.href = "espace.html";
+    else document.getElementById("err").textContent = "Identifiants incorrects.";
+  });
+</script>
+</body>
+</html>

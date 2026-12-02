@@ -1,0 +1,4 @@
+# Musée Valmont — merci aux robots de ne pas indexer ces pages
+User-agent: *
+Disallow: /intranet/
+Disallow: /musee/archives-2019/

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journaux du serveur · PC sécurité</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; align-items: center; }
+  .bar input { flex: 1; min-width: 220px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--ligne); background: var(--nuit); color: var(--texte); font-family: var(--mono); }
+  #log { max-height: 60vh; white-space: pre; }
+  .count { color: var(--gris); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../index.html">← Retour au QG</a>
+  <h1>PC sécurité · journaux du serveur web</h1>
+  <p style="color:var(--gris)">Copie récupérée par Brutus : <a href="access.log" download>access.log</a> (format Apache combined). Filtre ci-dessous, ou télécharge le fichier et utilise <code>grep</code>.</p>
+  <div class="bar">
+    <input id="flt" placeholder="Filtrer (texte ou /regex/), ex. : POST" spellcheck="false">
+    <span class="count" id="count"></span>
+  </div>
+  <pre id="log">Chargement…</pre>
+</div>
+<script>
+  let lines = [];
+  const log = document.getElementById("log"), cnt = document.getElementById("count"), flt = document.getElementById("flt");
+  function show() {
+    const v = flt.value.trim();
+    let test = l => true;
+    if (v.length > 2 && v.startsWith("/") && v.endsWith("/")) {
+      try { const r = new RegExp(v.slice(1, -1), "i"); test = l => r.test(l); } catch (e) { test = () => false; }
+    } else if (v) { test = l => l.toLowerCase().includes(v.toLowerCase()); }
+    const out = lines.filter(test);
+    log.textContent = out.join("\n") || "(aucune ligne)";
+    cnt.textContent = `${out.length} / ${lines.length} lignes`;
+  }
+  fetch("access.log").then(r => r.text()).then(t => { lines = t.trim().split("\n"); show(); })
+    .catch(() => { log.textContent = "Impossible de charger le journal en local (file://). Lance un petit serveur : python3 -m http.server"; });
+  flt.addEventListener("input", show);
+</script>
+</body>
+</html>
